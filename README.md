@@ -1,22 +1,29 @@
-# AgentLoop · AI 交付验收助手
+[![AgentLoop · 补齐 AI 的遗漏。交付前检查项目文件，发现漏交就提醒 AI 补上。](docs/assets/agentloop.png)](https://moooworkss.github.io/AgentLoop/)
 
-**AI 说「已完成」，文件真的交齐了吗？**
+<p align="center">
+  <strong><a href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip">免费下载 0.9.5 命令行预览版</a></strong>　 ·　 <a href="https://moooworkss.github.io/AgentLoop/">产品官网与互动演示</a>　 ·　 <a href="#guide">快速接入</a>　 ·　 <a href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.5-preview">发布页与校验文件</a>
+</p>
 
-你让 AI 创建一份订单文件。它回复「已保存」，但文件没有生成，或者只写了一半。AgentLoop 在项目里检查实际交付结果，发现支持范围内的异常时，最多请求 AI 再修正一次。你可以在本地报告里看到哪里出了问题、有没有复验，以及哪些地方还需要自己看。
+## AI 说交齐了，怎么还少一份？
 
-**[下载 0.9.5 公开预览版（ZIP，约 32 KB）](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip)**　·　[发布页及校验文件](https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.5-preview)　·　[隐私说明](PRIVACY.md)　·　[版本记录](CHANGELOG.md)
+你让 AI 创建对账明细，打开项目却只看到汇总。**AgentLoop 在交付前检查项目里实际生成的文件**，发现漏交时会请求 AI 补交。你可以在本地报告里看到，哪份文件漏了、后来有没有补上。
 
-免费试用，无需邀请码或另填模型 API 密钥。需要 Node.js 18 或以上版本和支持项目钩子的本地 AI 客户端。自动修正会使用你现有的模型额度。
+**支持环境**　建议用 Codex CLI 和 Node.js 18+。每个项目接入一次，随后照常向 AI 提需求。无需另填 API 密钥，返工会用到现有的模型额度。统计共享默认关闭。
 
-## 首批试用招募
+<a id="demo"></a>
 
-我们想听听经常让 AI 生成或修改文件的人的体验。**先在一个不含敏感内容的小项目里试一次。** 如果你愿意反馈，告诉分享此链接的人三件事就够了。
+### 从漏交到复验
 
-- 你希望 AI 交付什么？
-- 它漏了哪一步，AgentLoop 发现了吗？
-- 这次提醒让你少查了一步，还是多耽误了时间？
+| 第一次检查 | 补交后复验 |
+| :-- | :-- |
+| [![等待 AI 修正](docs/assets/before.webp)](docs/assets/before.webp) | [![本次复验通过](docs/assets/after.webp)](docs/assets/after.webp) |
+| 找到汇总，缺少指定的对账明细。请求 AI 补交一次。 | 找到对账明细，记录复验通过。账目金额仍需核对。 |
 
-请私下反馈，不要发送原始工作文件、聊天记录、日志、密钥或邀请码。项目统计共享默认关闭。想参与统计内测，可向邀请人索取项目专属邀请码。拒绝共享也能使用本机验收。
+[观看 18 秒短片](https://moooworkss.github.io/AgentLoop/#film)　·　[切换两次验收结果](https://moooworkss.github.io/AgentLoop/#example)
+
+> 视频和截图展示 0.9.6 Windows 内测界面，使用模拟任务。当前公开下载的是 **0.9.5 命令行版**。请下载带版本号的客户端 ZIP。GitHub 自动生成的 Source code 和 Code → Download ZIP 只包含文档与网站资源。
+
+<a id="guide"></a>
 
 ## 先用 Codex CLI 试一次
 
@@ -64,4 +71,14 @@ node install.cjs codex "D:\MyProject" --remove
 
 **使用边界**　文件能打开也可能交错内容。表格公式、业务逻辑、图纸尺寸和设计意图仍需专业复核。扫描有文件数量和大小限制，未覆盖的内容不能视为通过。完整限制及可选清单写法见包内 `使用说明.txt`。
 
-只想体验早期的 8 个固定场景？[下载 0.8.1 离线体验页](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.8.1-beta/AgentLoop-0.8.1-beta.zip)。GitHub 的 Source code 和 Code → Download ZIP 只包含项目说明，请从发布页下载带版本号的客户端压缩包。
+## 参与试用反馈
+
+我们想听听经常让 AI 生成或修改文件的人的体验。**先在一个不含敏感内容的小项目里试一次。** 如果你愿意反馈，告诉分享此链接的人三件事就够了。
+
+- 你希望 AI 交付什么？
+- 它漏了哪一步，AgentLoop 发现了吗？
+- 这次提醒让你少查了一步，还是多耽误了时间？
+
+请私下反馈，不要发送原始工作文件、聊天记录、日志、密钥或邀请码。项目统计共享默认关闭。想参与统计内测，可向邀请人索取项目专属邀请码。拒绝共享也能使用本机验收。
+
+[隐私说明](PRIVACY.md)　·　[版本记录](CHANGELOG.md)　·　[早期 0.8.1 离线体验页（8 个固定场景）](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.8.1-beta/AgentLoop-0.8.1-beta.zip)

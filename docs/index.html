@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentLoop · 补齐 AI 的遗漏</title>
+<meta name="description" content="在本地项目里，检查 AI 有没有交齐指定文件。发现漏交，提醒 AI 补交，再把复验结果留在本地。">
+<meta name="theme-color" content="#fef8f6">
+<meta property="og:title" content="AgentLoop · 补齐 AI 的遗漏">
+<meta property="og:description" content="AI 说交齐了，却少了对账明细？看看 AgentLoop 怎么发现漏交、提醒补交、记录复验。">
+<meta property="og:image" content="https://moooworkss.github.io/AgentLoop/assets/share.png">
+<meta property="og:url" content="https://moooworkss.github.io/AgentLoop/">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#install">跳到安装说明</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<div class="opening">
+<header class="wrap">
+<a href="./" aria-label="AgentLoop 首页"><img class="brand" src="assets/wordmark.svg" alt="AgentLoop"></a>
+<nav aria-label="主导航">
+<a href="#example">验收演示</a><a href="#install">快速接入</a><a href="#faq">常见问题</a>
+<a class="git" href="https://github.com/MoooWorkss/AgentLoop">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+</nav>
+</header>
+<main class="hero wrap">
+<div class="pitch">
+<h1>补齐 AI 的遗漏。</h1>
+<p>交付前，AgentLoop 会检查指定文件。<br>发现漏交，提醒 AI 补上，再记录复验结果。</p>
+<div class="actions">
+<a class="primary" href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip"><svg aria-hidden="true"><use href="#download"/></svg>免费下载 0.9.5</a>
+<a class="watch" id="film" href="assets/demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9 7.5v9l7.5-4.5z"/></svg>观看 18 秒短片</a>
+</div>
+<p class="note">命令行预览版 · 需要 Node.js 18+ 和支持的本地 AI 客户端</p>
+</div>
+<div class="stage">
+<div class="emblem" aria-hidden="true"><img src="assets/shell.webp" alt=""><img class="piece" src="assets/chip.webp" alt=""></div>
+<div class="receipt">
+<svg class="file" viewBox="0 0 32 38" aria-hidden="true"><path d="M5 2h14l9 9v21q0 3-3 3H6q-3 0-3-3V5q0-3 2-3Z M18.5 2v7q0 3 3 3H28 M10 20h11m-11 6h7"/></svg>
+<div aria-live="polite" aria-atomic="true"><strong>对账明细.json</strong><span id="status">未找到文件，已请求补交</span></div>
+<button id="run" type="button" hidden>模拟补交</button>
+</div>
+</div>
+</main>
+</div>
+<section class="example" id="example" aria-labelledby="case-title">
+<div class="wrap spread">
+<div>
+<h2 id="case-title">说交齐了，<br>怎么还少一份？</h2>
+<p>你让 AI 创建对账明细，项目里却只有一份汇总。AgentLoop 检查文件夹，找不到指定的文件，就向 AI 发出一次补交请求。</p>
+<div class="switch" role="group" aria-label="查看验收阶段" hidden>
+<button type="button" aria-pressed="true">发现漏交</button><button type="button" aria-pressed="false">补交后复验</button>
+</div>
+<p class="result" aria-live="polite">拼片分开，表示还在等 AI 补交对账明细。</p>
+</div>
+<figure>
+<a id="zoom" href="assets/before.webp" aria-label="放大查看验收界面"><img src="assets/before.webp" width="2000" height="1332" alt="预览版显示等待 AI 修正，发现问题 1，复验通过 0"></a>
+<figcaption>0.9.6 Windows 内测界面 · 模拟任务 · 公开下载为 0.9.5 命令行版</figcaption>
+</figure>
+</div>
+</section>
+<section id="install" class="wrap install" aria-labelledby="start-title">
+<div>
+<h2 id="start-title">从一个项目开始。</h2>
+<p>用 Codex CLI 试一次。接入后，照常在原来的客户端里提需求，任务结束时自动触发检查。</p>
+<a class="primary" href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip"><svg aria-hidden="true"><use href="#download"/></svg>下载 0.9.5 ZIP</a>
+<a class="link" href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.5-preview">发布说明与 SHA-256 校验文件</a>
+</div>
+<ol>
+<li><h3>解压到固定目录</h3><p>准备 Node.js 18 或更高版本。完整解压后，在解压目录打开终端。先用一个不含敏感文件的测试项目。</p></li>
+<li><h3>接入测试项目</h3><p>把两处路径换成项目绝对路径。先预览，确认后再执行第二行写入配置。</p>
+<div class="snippet"><pre><code>node install.cjs codex "D:\MyProject"
+node install.cjs codex "D:\MyProject" <span style="white-space:nowrap">--apply</span></code></pre><button id="copy" type="button" aria-live="polite" hidden>复制命令</button></div></li>
+<li><h3>授权并验证</h3><p>在 Codex CLI 打开项目，用 <code>/hooks</code> 核对来源，信任后启用 <code>UserPromptSubmit</code> 和 <code>Stop</code>。开启新会话，试着让 AI 创建一个新的 JSON 文件。</p><p>打开项目中的 <code>.agentloop-local/Insights.html</code> 查看本次记录。<a href="https://github.com/MoooWorkss/AgentLoop#guide">查看接入验证与卸载步骤</a></p></li>
+</ol>
+</section>
+<section id="faq" class="wrap faq" aria-labelledby="questions">
+<h2 id="questions">常见问题</h2>
+<div>
+<details><summary>哪些 AI 客户端可以用？</summary><p>建议先用 Codex CLI。Gemini CLI 和 Google Antigravity 仍在实验适配，只做过事件模拟。需要按项目启用钩子，普通网页聊天无法自动接入。</p></details>
+<details><summary>能查出文件里的错误吗？</summary><p>支持跟踪部分“创建”指令指定的新文件，多文件任务可用清单。还能检查 JSON 解析、部分空文件、PNG 和 PDF 结构、Office 和 ZIP 容器标记，以及部分 ASCII DXF 圆和圆弧的半径异常。对账明细存在，也还要核对金额。业务逻辑、公式和图纸尺寸仍需人工复核。</p></details>
+<details><summary>需要额外的 API 密钥或模型额度吗？</summary><p>预览版免费试用，无需另填 API 密钥。发现支持的异常时，最多请求一次修正。客户端执行返工会用到你的模型额度，是否能修好取决于模型和权限。</p></details>
+<details><summary>项目资料会上传吗？</summary><p>验收报告保存在项目目录，统计共享默认关闭。你使用的 AI 客户端仍可能按授权读取项目并连接模型服务。请勿把本地报告和配置备份提交到共享仓库。<a href="https://github.com/MoooWorkss/AgentLoop/blob/main/PRIVACY.md">阅读隐私说明</a></p></details>
+</div>
+</section>
+<footer class="wrap"><a href="./"><img class="brand" src="assets/wordmark.svg" alt="AgentLoop 首页"></a>
+<nav aria-label="页尾"><a href="https://github.com/MoooWorkss/AgentLoop/blob/main/CHANGELOG.md">版本记录</a><a href="https://github.com/MoooWorkss/AgentLoop/blob/main/PRIVACY.md">隐私说明</a><a href="https://github.com/MoooWorkss/AgentLoop">GitHub</a></nav></footer>
+<dialog aria-label="AgentLoop 短片，0.9.6 内测界面模拟演示">
+<button type="button" aria-label="关闭短片">×</button>
+<video src="assets/demo.mp4" controls playsinline preload="none" poster="assets/poster.webp" aria-label="补齐 AI 的遗漏，含中文字幕"></video>
+<p>0.9.6 内测界面 · 模拟演示</p>
+</dialog>
+</body>
+</html>
