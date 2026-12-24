@@ -33,10 +33,10 @@
 <h1>补齐 AI 的遗漏。</h1>
 <p>交付前，AgentLoop 会检查指定文件。<br>发现漏交，提醒 AI 补上，再记录复验结果。</p>
 <div class="actions">
-<a class="primary" href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip"><svg aria-hidden="true"><use href="#download"/></svg>免费下载 0.9.5</a>
+<a class="primary" href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.7-preview/AgentLoop-0.9.7-preview-Windows-x64.zip"><svg aria-hidden="true"><use href="#download"/></svg>免费下载 0.9.7</a>
 <a class="watch" id="film" href="assets/demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9 7.5v9l7.5-4.5z"/></svg>观看 18 秒短片</a>
 </div>
-<p class="note">命令行预览版 · 需要 Node.js 18+ 和支持的本地 AI 客户端</p>
+<p class="note">Windows x64 预览版 · 内置 Node.js · 需要支持的本地 AI 客户端</p>
 </div>
 <div class="stage">
 <div class="emblem" aria-hidden="true"><img src="assets/shell.webp" alt=""><img class="piece" src="assets/chip.webp" alt=""></div>
@@ -60,7 +60,7 @@
 </div>
 <figure>
 <a id="zoom" href="assets/before.webp" aria-label="放大查看验收界面"><img src="assets/before.webp" width="2000" height="1332" alt="预览版显示等待 AI 修正，发现问题 1，复验通过 0"></a>
-<figcaption>0.9.6 Windows 内测界面 · 模拟任务 · 公开下载为 0.9.5 命令行版</figcaption>
+<figcaption>0.9.7 Windows 预览版 · 模拟任务 · 点击截图放大</figcaption>
 </figure>
 </div>
 </section>
@@ -68,15 +68,13 @@
 <div>
 <h2 id="start-title">从一个项目开始。</h2>
 <p>用 Codex CLI 试一次。接入后，照常在原来的客户端里提需求，任务结束时自动触发检查。</p>
-<a class="primary" href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip"><svg aria-hidden="true"><use href="#download"/></svg>下载 0.9.5 ZIP</a>
-<a class="link" href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.5-preview">发布说明与 SHA-256 校验文件</a>
+<a class="primary" href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.7-preview/AgentLoop-0.9.7-preview-Windows-x64.zip"><svg aria-hidden="true"><use href="#download"/></svg>下载 0.9.7 ZIP</a>
+<a class="link" href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.7-preview">发布说明与 SHA-256 校验文件</a><br><a class="link" href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip">下载 0.9.5 命令行版</a>
 </div>
 <ol>
-<li><h3>解压到固定目录</h3><p>准备 Node.js 18 或更高版本。完整解压后，在解压目录打开终端。先用一个不含敏感文件的测试项目。</p></li>
-<li><h3>接入测试项目</h3><p>把两处路径换成项目绝对路径。先预览，确认后再执行第二行写入配置。</p>
-<div class="snippet"><pre><code>node install.cjs codex "D:\MyProject"
-node install.cjs codex "D:\MyProject" <span style="white-space:nowrap">--apply</span></code></pre><button id="copy" type="button" aria-live="polite" hidden>复制命令</button></div></li>
-<li><h3>授权并验证</h3><p>在 Codex CLI 打开项目，用 <code>/hooks</code> 核对来源，信任后启用 <code>UserPromptSubmit</code> 和 <code>Stop</code>。开启新会话，试着让 AI 创建一个新的 JSON 文件。</p><p>打开项目中的 <code>.agentloop-local/Insights.html</code> 查看本次记录。<a href="https://github.com/MoooWorkss/AgentLoop#guide">查看接入验证与卸载步骤</a></p></li>
+<li><h3>打开 Windows 客户端</h3><p>需要 Windows x64 和 .NET Framework 4.8。预览包未签名，请核对校验文件，再完整解压到项目外的固定目录。双击 <code>AgentLoop.exe</code>。</p></li>
+<li><h3>接入一个可信项目</h3><p>选项目文件夹和 Codex CLI，点击「接入此项目」。已装过旧版的项目，先用原版本解除接入。</p></li>
+<li><h3>授权并验证</h3><p>在 Codex CLI 中用 <code>/hooks</code> 核对来源，信任后启用 <code>UserPromptSubmit</code> 和 <code>Stop</code>。开启新会话，将「复制测试任务」中的内容发给 AI。</p><p>任务结束后，点击「刷新状态」，打开验收报告查看本次文件检查结果。<a href="https://github.com/MoooWorkss/AgentLoop#guide">查看接入与卸载步骤</a></p></li>
 </ol>
 </section>
 <section id="faq" class="wrap faq" aria-labelledby="questions">
@@ -85,7 +83,7 @@ node install.cjs codex "D:\MyProject" <span style="white-space:nowrap">--apply</
 <details><summary>哪些 AI 客户端可以用？</summary><p>建议先用 Codex CLI。Gemini CLI 和 Google Antigravity 仍在实验适配，只做过事件模拟。需要按项目启用钩子，普通网页聊天无法自动接入。</p></details>
 <details><summary>能查出文件里的错误吗？</summary><p>支持跟踪部分“创建”指令指定的新文件，多文件任务可用清单。还能检查 JSON 解析、部分空文件、PNG 和 PDF 结构、Office 和 ZIP 容器标记，以及部分 ASCII DXF 圆和圆弧的半径异常。对账明细存在，也还要核对金额。业务逻辑、公式和图纸尺寸仍需人工复核。</p></details>
 <details><summary>需要额外的 API 密钥或模型额度吗？</summary><p>预览版免费试用，无需另填 API 密钥。发现支持的异常时，最多请求一次修正。客户端执行返工会用到你的模型额度，是否能修好取决于模型和权限。</p></details>
-<details><summary>项目资料会上传吗？</summary><p>验收报告保存在项目目录，统计共享默认关闭。你使用的 AI 客户端仍可能按授权读取项目并连接模型服务。请勿把本地报告和配置备份提交到共享仓库。<a href="https://github.com/MoooWorkss/AgentLoop/blob/main/PRIVACY.md">阅读隐私说明</a></p></details>
+<details><summary>项目资料会上传吗？</summary><p>验收报告保存在项目目录。使用统计和邀请码共享均默认关闭。自愿开启使用统计后，当前 Windows 用户从同一解压目录接入的项目共用一个随机标识，只发送按日汇总的计数和状态。可随时在「使用统计」关闭或删除。你使用的 AI 客户端仍可能按授权读取项目并连接模型服务。请勿把本地报告和配置备份提交到共享仓库。<a href="https://github.com/MoooWorkss/AgentLoop/blob/main/PRIVACY.md">阅读隐私说明</a></p></details>
 </div>
 </section>
 <footer class="wrap"><a href="./"><img class="brand" src="assets/wordmark.svg" alt="AgentLoop 首页"></a>

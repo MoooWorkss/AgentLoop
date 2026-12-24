@@ -1,14 +1,14 @@
 [![AgentLoop · 补齐 AI 的遗漏。交付前检查项目文件，发现漏交就提醒 AI 补上。](docs/assets/agentloop.png)](https://moooworkss.github.io/AgentLoop/)
 
 <p align="center">
-  <strong><a href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip">免费下载 0.9.5 命令行预览版</a></strong>　 ·　 <a href="https://moooworkss.github.io/AgentLoop/">产品官网与互动演示</a>　 ·　 <a href="#guide">快速接入</a>　 ·　 <a href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.5-preview">发布页与校验文件</a>
+  <strong><a href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.7-preview/AgentLoop-0.9.7-preview-Windows-x64.zip">下载 0.9.7 Windows x64 预览版</a></strong>　 ·　 <a href="https://moooworkss.github.io/AgentLoop/">产品官网与互动演示</a>　 ·　 <a href="#guide">快速接入</a>　 ·　 <a href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.7-preview">发布页与校验文件</a>
 </p>
 
 ## AI 说交齐了，怎么还少一份？
 
 你让 AI 创建对账明细，打开项目却只看到汇总。**AgentLoop 在交付前检查项目里实际生成的文件**，发现漏交时会请求 AI 补交。你可以在本地报告里看到，哪份文件漏了、后来有没有补上。
 
-**支持环境**　建议用 Codex CLI 和 Node.js 18+。每个项目接入一次，随后照常向 AI 提需求。无需另填 API 密钥，返工会用到现有的模型额度。统计共享默认关闭。
+**支持环境**　Windows x64，.NET Framework 4.8，内置 Node.js。建议使用 Codex CLI。每个项目接入一次，随后照常向 AI 提需求。无需另填 API 密钥，返工会用到现有的模型额度。统计共享默认关闭。
 
 <a id="demo"></a>
 
@@ -21,13 +21,22 @@
 
 [观看 18 秒短片](https://moooworkss.github.io/AgentLoop/#film)　·　[切换两次验收结果](https://moooworkss.github.io/AgentLoop/#example)
 
-> 视频和截图展示 0.9.6 Windows 内测界面，使用模拟任务。当前公开下载的是 **0.9.5 命令行版**。请下载带版本号的客户端 ZIP。GitHub 自动生成的 Source code 和 Code → Download ZIP 只包含文档与网站资源。
+> 截图来自 0.9.7，短片展示 0.9.6 内测界面，均使用模拟任务。请下载带版本号的客户端 ZIP。GitHub 自动生成的 Source code 和 Code → Download ZIP 只包含文档与网站资源。
 
 <a id="guide"></a>
 
-## 先用 Codex CLI 试一次
+## 用 Windows 桌面版接入 Codex CLI
 
-1. 下载上方 ZIP，完整解压到自己控制的固定目录。请保留所有文件。在解压目录打开终端，运行 `node --version` 确认可使用 Node.js。
+1. [下载 0.9.7 ZIP](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.7-preview/AgentLoop-0.9.7-preview-Windows-x64.zip)（约 34 MB）。预览包未签名，请核对[发布页的 SHA-256](https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.7-preview)。旧项目先用原版本解除接入，再将新版完整解压到项目外的固定目录。
+2. 双击 `AgentLoop.exe`。首次可选择是否开启使用统计，默认关闭，拒绝不影响使用。选一个不含敏感资料的可信项目，选择 Codex CLI，点「接入此项目」。
+3. 打开该项目，在 Codex CLI 用 `/hooks` 核对并授权 `UserPromptSubmit` 和 `Stop`，开启新会话。点击「复制测试任务」，发给原客户端。
+4. 完成后点「刷新状态」和「打开验收报告」，确认有本次任务及文件检查记录。以后可以关闭管理窗口。移动或卸载前，先在「使用统计」管理保留或删除偏好，再逐个项目点「解除接入」。邀请码共享需另外在 `共享设置.cmd` 中管理。
+
+## 继续使用 0.9.5 命令行版
+
+[下载 0.9.5 命令行版](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.5-preview/AgentLoop-0.9.5-preview.zip) · [旧版发布页](https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.5-preview) · 需要 Node.js 18+
+
+1. 下载 0.9.5 ZIP，完整解压到自己控制的固定目录。请保留所有文件。在解压目录打开终端，运行 `node --version` 确认可使用 Node.js。
 2. 选择一个已有的测试项目，把下面的示例路径换成它的绝对路径。第一条预览改动，第二条写入项目配置。已有配置会先备份。
 
 ```powershell
@@ -79,6 +88,6 @@ node install.cjs codex "D:\MyProject" --remove
 - 它漏了哪一步，AgentLoop 发现了吗？
 - 这次提醒让你少查了一步，还是多耽误了时间？
 
-请私下反馈，不要发送原始工作文件、聊天记录、日志、密钥或邀请码。项目统计共享默认关闭。想参与统计内测，可向邀请人索取项目专属邀请码。拒绝共享也能使用本机验收。
+请私下反馈，不要发送原始工作文件、聊天记录、日志、密钥或邀请码。使用统计和邀请码共享均默认关闭。想参与统计内测，可向邀请人索取项目专属邀请码。拒绝共享也能使用本机验收。
 
 [隐私说明](PRIVACY.md)　·　[版本记录](CHANGELOG.md)　·　[早期 0.8.1 离线体验页（8 个固定场景）](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.8.1-beta/AgentLoop-0.8.1-beta.zip)

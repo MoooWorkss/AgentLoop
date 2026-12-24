@@ -37,21 +37,6 @@ $('dialog button').onclick = () => modal.close()
 modal.onclick = e => { if (e.target === modal) modal.close() }
 modal.onclose = () => { video.pause(); video.currentTime = 0 }
 
-const copy = $('#copy')
-copy.hidden = !navigator.clipboard
-copy.onclick = async () => {
-  try {
-    await navigator.clipboard.writeText($('pre code').textContent)
-    copy.textContent = '已复制，请替换项目路径'
-  } catch {
-    const range = document.createRange()
-    range.selectNodeContents($('pre code'))
-    getSelection().removeAllRanges()
-    getSelection().addRange(range)
-    copy.textContent = '请手动复制所选命令'
-  }
-  setTimeout(() => { copy.textContent = '复制命令' }, 2400)
-}
 if (location.hash === '#film' && modal.showModal) {
   modal.showModal()
   modal.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search), { once: true })
