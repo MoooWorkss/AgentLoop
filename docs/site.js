@@ -10,9 +10,9 @@ function render(passed) {
   $('.stage').classList.toggle('checked', passed)
   $('#status').textContent = passed ? '已找到文件，复验通过' : '未找到文件，已请求补交'
   steps.forEach((step,i) => step.setAttribute('aria-pressed', String(Boolean(i) === passed)))
-  $('#zoom img').src = $('#zoom').href = passed ? 'assets/after.webp' : 'assets/before.webp'
-  $('#zoom img').alt = passed ? '内测界面显示本次复验通过，发现问题 1，复验通过 1' : '内测界面显示等待 AI 修正，发现问题 1，复验通过 0'
-  $('.result').textContent = passed ? '复验找到了明细，拼片归位。账目金额仍需核对。' : '拼片分开，表示还在等 AI 补交对账明细。'
+  $('#zoom img').src = $('#zoom').href = passed ? 'assets/demo-098-after.webp' : 'assets/demo-098-before.webp'
+  $('#zoom img').alt = passed ? '本地演示显示补交后复验通过，发现问题 1，复验通过 1' : '本地演示发现漏交，对账明细未找到，已请求补交'
+  $('.result').textContent = passed ? '复验找到了明细，拼片归位。账目金额仍需核对。' : '拼片分开，表示对账明细仍待补交。'
 }
 run.hidden = $('.switch').hidden = false
 steps.forEach((step,i) => step.addEventListener('click', () => render(Boolean(i))))

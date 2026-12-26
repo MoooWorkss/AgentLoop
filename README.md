@@ -1,14 +1,16 @@
 [![AgentLoop · 补齐 AI 的遗漏。交付前检查项目文件，发现漏交就提醒 AI 补上。](docs/assets/agentloop.png)](https://moooworkss.github.io/AgentLoop/)
 
 <p align="center">
-  <strong><a href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.7-preview/AgentLoop-0.9.7-preview-Windows-x64.zip">下载 0.9.7 Windows x64 预览版</a></strong>　 ·　 <a href="https://moooworkss.github.io/AgentLoop/">产品官网与互动演示</a>　 ·　 <a href="#guide">快速接入</a>　 ·　 <a href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.7-preview">发布页与校验文件</a>
+  <strong><a href="https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.8-preview/AgentLoop-0.9.8-preview-Windows-x64.zip">下载 0.9.8 Windows x64 预览版</a></strong>　 ·　 <a href="https://moooworkss.github.io/AgentLoop/">产品官网与互动演示</a>　 ·　 <a href="#guide">快速接入</a>　 ·　 <a href="https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.8-preview">发布页与校验文件</a>
 </p>
 
 ## AI 说交齐了，怎么还少一份？
 
 你让 AI 创建对账明细，打开项目却只看到汇总。**AgentLoop 在交付前检查项目里实际生成的文件**，发现漏交时会请求 AI 补交。你可以在本地报告里看到，哪份文件漏了、后来有没有补上。
 
-**支持环境**　Windows x64，.NET Framework 4.8，内置 Node.js。建议使用 Codex CLI。每个项目接入一次，随后照常向 AI 提需求。无需另填 API 密钥，返工会用到现有的模型额度。统计共享默认关闭。
+**先免费试一次。** 在 Windows x64 上解压后双击 `AgentLoop.exe`，点「体验一次漏交检查」。演示程序会在临时目录里模拟漏交和补交，让真实检查器跑完两轮。无需登录或接入项目，不需要网络，也不消耗模型额度。
+
+**接入你的项目。** 建议使用 Codex CLI。按项目授权后，照常向 AI 提需求。无需另填 API 密钥，真实任务和返工可能使用现有模型额度。使用统计和邀请码共享均默认关闭。
 
 <a id="demo"></a>
 
@@ -16,21 +18,26 @@
 
 | 第一次检查 | 补交后复验 |
 | :-- | :-- |
-| [![等待 AI 修正](docs/assets/before.webp)](docs/assets/before.webp) | [![本次复验通过](docs/assets/after.webp)](docs/assets/after.webp) |
-| 找到汇总，缺少指定的对账明细。请求 AI 补交一次。 | 找到对账明细，记录复验通过。账目金额仍需核对。 |
+| [![演示发现漏交](docs/assets/demo-098-before.webp)](docs/assets/demo-098-before.webp) | [![本次复验通过](docs/assets/demo-098-after.webp)](docs/assets/demo-098-after.webp) |
+| 找到汇总，缺少指定的对账明细。检查器请求补交。 | 找到对账明细，记录复验通过。账目金额仍需核对。 |
 
 [观看 18 秒短片](https://moooworkss.github.io/AgentLoop/#film)　·　[切换两次验收结果](https://moooworkss.github.io/AgentLoop/#example)
 
-> 截图来自 0.9.7，短片展示 0.9.6 内测界面，均使用模拟任务。请下载带版本号的客户端 ZIP。GitHub 自动生成的 Source code 和 Code → Download ZIP 只包含文档与网站资源。
+> 截图来自 0.9.8 本地演示，短片展示 0.9.6 内测界面，均使用模拟任务。请下载带版本号的客户端 ZIP。GitHub 自动生成的 Source code 和 Code → Download ZIP 只包含文档与网站资源。
 
 <a id="guide"></a>
 
 ## 用 Windows 桌面版接入 Codex CLI
 
-1. [下载 0.9.7 ZIP](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.7-preview/AgentLoop-0.9.7-preview-Windows-x64.zip)（约 34 MB）。预览包未签名，请核对[发布页的 SHA-256](https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.7-preview)。旧项目先用原版本解除接入，再将新版完整解压到项目外的固定目录。
-2. 双击 `AgentLoop.exe`。首次可选择是否开启使用统计，默认关闭，拒绝不影响使用。选一个不含敏感资料的可信项目，选择 Codex CLI，点「接入此项目」。
-3. 打开该项目，在 Codex CLI 用 `/hooks` 核对并授权 `UserPromptSubmit` 和 `Stop`，开启新会话。点击「复制测试任务」，发给原客户端。
-4. 完成后点「刷新状态」和「打开验收报告」，确认有本次任务及文件检查记录。以后可以关闭管理窗口。移动或卸载前，先在「使用统计」管理保留或删除偏好，再逐个项目点「解除接入」。邀请码共享需另外在 `共享设置.cmd` 中管理。
+1. [下载 0.9.8 ZIP](https://github.com/MoooWorkss/AgentLoop/releases/download/v0.9.8-preview/AgentLoop-0.9.8-preview-Windows-x64.zip)（约 34 MiB）。需要 Windows x64 和 .NET Framework 4.8，已内置 Node.js。预览包未签名，请核对[发布页的 SHA-256](https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.8-preview)。升级旧项目时，先用原版本解除接入。将新版完整解压到项目外的固定目录。
+2. 打开 `AgentLoop.exe`，点「接入我的项目」。选择可信的测试项目和 Codex CLI，点击「接入此项目」。程序会在常用位置查找客户端，也可以手动选择。
+3. 在该项目中打开 Codex CLI，输入 `/hooks`，核对来源后启用 `UserPromptSubmit` 和 `Stop`。如果看到「查询授权」，核对可执行文件路径后可查询状态。授权仍需本人完成。
+4. 开启新的 Codex 会话，点击「复制测试任务」，将任务发给 Codex。自动复制失败时可选中原文按 Ctrl+C。任务会创建一个 JSON 文件，可能消耗模型额度。
+5. 观察右侧状态，或点击「刷新状态」，再点「查看验收报告」。**看到本次任务的文件检查记录，才能确认检查已触发。** 如果只有配置或任务开始记录，请检查项目路径和两个钩子是否启用。
+
+确认接入后可以关闭管理窗口，请保留解压目录。移动或卸载前，在右上角「使用统计」中按需关闭或删除统计，再逐个项目点「解除接入」。邀请码共享需另外在 `共享设置.cmd` 中管理。
+
+[保留的 0.9.7 Windows 预览版](https://github.com/MoooWorkss/AgentLoop/releases/tag/v0.9.7-preview)
 
 ## 继续使用 0.9.5 命令行版
 
